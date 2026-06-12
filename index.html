@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wikia Itjen — Manual Pengawasan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <div id="top-bar">
+    <div id="top-bar-inner">
+      <span>Wikia Inspektorat Jenderal Kemenkeu</span>
+      <div id="auth-section">
+        <span id="user-display" class="hidden"></span>
+        <button id="add-article-btn" class="hidden" onclick="navigateTo('new-article')">➕ Tambah Artikel</button>
+        <button id="login-btn" onclick="showLoginModal()">Login</button>
+        <button id="logout-btn" class="hidden" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header id="site-header">
+    <div id="header-inner">
+      <div id="header-logo" onclick="navigateTo('home')" style="cursor:pointer">
+        <div class="logo-icon">W</div>
+        <div class="logo-text">
+          <span class="logo-title">Wikia Itjen</span>
+          <span class="logo-tagline">Manual Pengawasan Inspektorat Jenderal</span>
+        </div>
+      </div>
+      <div id="header-search">
+        <input type="text" id="search-input" placeholder="Cari artikel, istilah, prosedur..." autocomplete="off">
+        <button id="search-btn" onclick="performSearch()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <div id="search-dropdown" class="hidden"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== NAV BAR ===== -->
+  <nav id="site-nav">
+    <div id="nav-inner">
+      <a href="#home">Halaman Utama</a>
+      <a href="#all-articles">Semua Artikel</a>
+      <span class="nav-sep">|</span>
+      <a href="#cat/proses-pengawasan">Proses Pengawasan</a>
+      <a href="#cat/instrumen">Instrumen &amp; Sistem</a>
+      <a href="#cat/pelaporan">Pelaporan</a>
+      <a href="#cat/glosarium">Glosarium</a>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <div id="site-body">
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar">
+      <div class="sidebar-box">
+        <div class="sidebar-title">Navigasi</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#home">🏠 Halaman Utama</a></li>
+          <li><a href="#all-articles">📚 Semua Artikel</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-box">
+        <div class="sidebar-title">Proses Pengawasan</div>
+        <ul class="sidebar-nav-list" id="sidebar-proses"></ul>
+      </div>
+      <div class="sidebar-box">
+        <div class="sidebar-title">Instrumen &amp; Sistem</div>
+        <ul class="sidebar-nav-list" id="sidebar-instrumen"></ul>
+      </div>
+      <div class="sidebar-box">
+        <div class="sidebar-title">Pelaporan &amp; TL</div>
+        <ul class="sidebar-nav-list" id="sidebar-pelaporan"></ul>
+      </div>
+      <div class="sidebar-box">
+        <div class="sidebar-title">Glosarium</div>
+        <ul class="sidebar-nav-list" id="sidebar-glosarium"></ul>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main id="content-area">
+      <div id="content-inner"></div>
+    </main>
+
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div id="login-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" onclick="hideLoginModal()">&times;</span>
+      <h2>Login untuk Edit</h2>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Masukkan username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Masukkan password">
+      </div>
+      <div id="login-error" class="error-msg hidden">Username atau password salah!</div>
+      <button class="primary-btn" onclick="performLogin()">Masuk</button>
+      <p style="font-size: 0.8em; color: #54595d; margin-top: 10px;">Hint: admin / admin</p>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="site-footer">
+    <div id="footer-inner">
+      <p>Wikia Manual Pengawasan &mdash; Inspektorat Jenderal Kementerian Keuangan</p>
+      <p class="footer-sub">Berdasarkan Lampiran II Peraturan Inspektur Jenderal tentang Manual Pengawasan</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
